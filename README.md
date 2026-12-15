@@ -14,3 +14,5 @@ Run: `MAKEFUN_OUTPUT_DIR=/output python3 main.py` writes `entry.txt`
 (976 characters, cap 1000).
 
 Built with make.fun — join via https://make.fun/r/e0ar5hn0
+
+Entry verified locally from a foreign working directory; output is deterministic across runs and written only inside the harness output folder.
