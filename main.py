@@ -7,9 +7,16 @@ TEXT = 'FIFO LEFTOVERS IN ONE PASTE (Sheets + Excel 365, same formula)\n\nPaste 
 
 
 def main() -> None:
+    # Gate: the listing caps the entry at 1000 characters.
+    if not 1 <= len(TEXT) <= 1000:
+        raise ValueError(f"entry text must be 1-1000 chars, got {len(TEXT)}")
     # Output goes only to MAKEFUN_OUTPUT_DIR; never write to the cwd
     # (the grader mounts the repo read-only).
     out = Path(os.environ["MAKEFUN_OUTPUT_DIR"])
+    # All four required parts must be present before writing.
+    for marker in ("=LET(", "Example (D1", "Reach for it", "Checklist:"):
+        if marker not in TEXT:
+            raise ValueError(f"entry text missing required part: {marker}")
     out.mkdir(parents=True, exist_ok=True)
     (out / "entry.txt").write_text(TEXT, encoding="utf-8")
 
